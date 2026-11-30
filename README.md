@@ -1,8 +1,8 @@
-# 수치 미분 vs 오차역전파: 왜 역전파로 학습하는가
+# 학습에 역전파를 사용하는 이유: 수치 미분 vs 오차역전파
  
 > MNIST 2층 신경망(NumPy)을 직접 구현하며 확인한, 기울기 계산 방식의 차이와 속도
  
-**실험 환경**: `TwoLayerNet(hidden_size=128)`, batch_size = 128, 매개변수 101,770개, 학습 데이터 60,000장
+**실험 환경**: 학습 데이터 60,000장, )`, batch_size = 128, `TwoLayerNet(hidden_size=128, 매개변수 101,770개, 
  
 ---
  
@@ -12,36 +12,25 @@
  
 | 단계 | train() 코드 |
 |---|---|
-| 1단계 - 미니배치 | `iterate_minibatches`로 128장 꺼내기 |
-| 2단계 - 기울기 산출 | `forward` → `loss` → `backward` |
-| 3단계 - 매개변수 갱신 | `optimizer.update(model.params, model.grads)` |
-| 4단계 - 반복 | 배치 for 문 + 에폭 for 문 |
+| 1. 미니배치 | `iterate_minibatches`로 128장 꺼내기 |
+| 2. 기울기 산출 | `forward` → `loss` → `backward` |
+| 3. 매개변수 갱신 | `optimizer.update(model.params, model.grads)` |
+| 4. 반복 | 10에폭, 1에폭 마다 배치 469회(60,000 / 128) 반복 실행 |
  
-```python
-for epoch in range(epochs):
-    for x_batch, y_batch in iterate_minibatches(x_train, y_train, batch_size, rng=rng):
-        logits = model.forward(x_batch, train=True)   # Forward
-        loss = criterion.forward(logits, y_batch)     # Loss
-        dlogits = criterion.backward()                # Backward
-        model.backward(dlogits)
-        optimizer.update(model.params, model.grads)   # Update
-```
- 
-네 단계는 각자 앞 단계의 결과가 있어야 실행할 수 있어서 이 순서를 따릅니다.
- 
-- 손실을 계산하려면 점수(logits)가 필요합니다.
-- 기울기를 계산하려면 손실과 forward에서 저장한 값이 필요합니다.
-- 갱신하려면 기울기가 필요합니다.
-**계층별 형상 (batch = 128, hidden = 128)**
- 
-```text
-x_batch                  (128, 784)
--> Affine 1              (128, 128)    W1 (784, 128), b1 (128,)
--> ReLU                  (128, 128)
--> Affine 2 / logits     (128, 10)     W2 (128, 10),  b2 (10,)
--> SoftmaxWithLoss       scalar
-```
- 
+
+## 2. 결과
+
+<img width="560" alt="image" src="https://github.com/user-attachments/assets/b14d5a2f-9245-436a-afad-9f89750e3684" />
+
+| 항목 | 값 |
+|---|---|
+| Loss 변화 | 0.4561 → 0.0903 |
+| Test 정확도 | 97.05% |
+| 매개변수 수 | 101,770 |
+
+- 설정: SGD(lr=0.1), batch_size 128, hidden_size 128
+- 에폭 평균 loss가 0.456 → 0.090으로 꾸준히 감소했고, test 정확도는 97.05%입니다.
+- 첫 에폭에서 가장 크게 줄고 이후 완만해지는 것은, 처음에는 기울기가 커서 크게 움직이다가 최솟값에 가까워질수록 기울기가 작아지기 때문입니다.
 ---
  
 ## 2. 2단계 기울기 산출: 두 가지 방법
