@@ -69,14 +69,14 @@ def numerical_gradient(model, criterion, x, t, h=1e-4):
 
 ### 오차 역전파
 
-연쇄법칙에 따라 손실 L에서부터 거꾸로 국소적 미분을 곱해 전달하며, 모든 매개변수의 편미분 ∂L/∂W를 한 번에 계산
+손실 L에서부터 거꾸로 국소적 미분을 곱해 전달하며, 모든 매개변수의 편미분 ∂L/∂W를 한 번에 계산
 
 ![alt text](image-3.png)
 
 <img width="480" alt="image" src="https://github.com/user-attachments/assets/0ba07ebc-d2ca-456a-9cd1-690c38ec103c" />
 
 - 각 계층은 forward 때 저장한 값(x, mask, y_prob)과 뒤에서 받은 `dout`만으로 자기 기울기를 계산합니다.
-- 빨간 화살표는 **dout × 국소적 미분**으로,  그 변수가 손실에 주는 영향(∂L/∂변수)입니다.
+- 빨간 화살표 값은 dout × 국소적 미분으로, 연쇄법칙에 의해 그 변수가 손실에 주는 영향(∂L/∂변수)이 됩니다.
 - `dlogits`는 배치 크기 N으로 나눕니다. loss가 배치 전체 샘플 손실의 평균이므로, 샘플 하나가 L에 주는 영향은 1/N이기 때문입니다.
 
 ```python3
