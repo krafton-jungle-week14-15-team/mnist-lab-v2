@@ -73,7 +73,7 @@ def numerical_gradient(model, criterion, x, t, h=1e-4):
 
 ![alt text](image-3.png)
 
-<img width="480" alt="image" src="https://github.com/user-attachments/assets/0ba07ebc-d2ca-456a-9cd1-690c38ec103c" />
+<img width="480" alt="image" src="https://github.com/user-attachments/assets/8edd2dc4-3ee5-4282-b8b0-f19b1ba30bf5" />
 
 - 각 계층은 forward 때 저장한 값(x, mask, y_prob)과 뒤에서 받은 `dout`만으로 자기 기울기를 계산합니다.
 - 빨간 화살표 값은 dout × 국소적 미분으로, 연쇄법칙에 의해 그 변수가 손실에 주는 영향(∂L/∂변수)이 됩니다.
