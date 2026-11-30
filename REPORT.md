@@ -6,35 +6,47 @@
 
 | 반 | 팀명 | 팀원 | 구현·리뷰 방식 |
 | --- | --- | --- | --- |
-|  |  |  |  |
+|4  |4조  |오동환, 이현지  |교제 참고, Claude 리뷰  |
 
 ## 1. 전체 학습 흐름
 
 실제 실행한 batch의 shape를 채우세요.
 
 ```text
-x_batch                       (B, 784)
--> Affine 1                   (B, H)
--> ReLU                       (B, H)
--> Affine 2 / logits          (B, 10)
+x_batch                       (128, 784)
+-> Affine 1                   (784, 128)
+-> ReLU                       (128, 128)
+-> Affine 2 / logits          (128, 10)
 -> SoftmaxWithLoss            scalar
 
 loss
--> dlogits                    (B, 10)
+-> dlogits                    (128, 10)
 -> Affine 2 backward          dW2 / db2 / dx
--> ReLU backward              (B, H)
+-> ReLU backward              (128, 128)
 -> Affine 1 backward          dW1 / db1 / dx
 -> optimizer update
 ```
 
 `Forward -> Loss -> Backward -> Update`가 이 순서여야 하는 이유를 설명하세요.
 
+1. Forward: x_batch (128, 784)를 Affine -> Relu -> Affine을 통과시켜 logits (128, 10)를 구한다. 이때 각 계층은 backward에 필요한 값(x, mask)를 저장한다.
+
+2. Loss: logits가 있어야 SofmaxWithLoss로 현재 W, b가 얼마나 틀렸는지 나타내는 손실을 계산할 수 있다.
+
+3. Backward: 손실 계산에서 저장한 y_prob와 정답으로 dlogits = (y - t)/N을 만들고, forward와 저장된 값을 사용해 각 매개변수에 대한 손실의 기울기(dW, db)를 구한다. forward와 loss가 먼저 실행되지 않으면 저장된 값이 없어 계산할 수 없다.
+
+4. Update: 기울기가 있어야 W <- W - lr * dW로 매개변수를 고칠 수 있다. 갱신된 W, b는 다음 배치의 forward에서 사용된다.
 ## 2. 핵심 구현
 
-### 2.1 Affine
+### 2.1 Affine (여기까지 했습니다. - 동환 -)
 
-- `x @ W + b`에서 각 배열의 shape:
-- `dW = x.T @ dout`이 되는 이유:
+- `x @ W + b`에서 각 배열의 shape
+  - x: (B, 784)
+  - W: (784, H)
+  - b: (H,)
+  - 출력: (B, H)
+
+- `dW = x.T @ dout`이 되는 이유
 - `db`를 batch 방향으로 합산하는 이유:
 - forward 입력을 저장해야 하는 이유:
 
