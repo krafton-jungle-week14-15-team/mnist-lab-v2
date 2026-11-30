@@ -26,7 +26,7 @@ class TestGradientCheck:
         x = rng.standard_normal((8, 784))
         y = rng.integers(0, 10, 8)
 
-        ok, max_rel_error = gradient_check(model, criterion, x, y, num_checks=6, tol=1e-6)
+        ok, max_rel_error = gradient_check(model, criterion, x, y, verbose=True, num_checks=6, tol=1e-6)
 
         assert ok, (
             f"gradient check 실패 (최대 상대 오차 {max_rel_error:.2e}). "
