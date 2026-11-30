@@ -2,7 +2,7 @@
  
 > MNIST 2층 신경망(NumPy)을 직접 구현하며 확인한, 기울기 계산 방식의 차이와 속도
  
-**실험 환경**: 학습 데이터 60,000장, batch_size = 128, `TwoLayerNet(hidden_size=128)`, 매개변수 101,770개, 
+**실험 환경**: 학습 데이터 60,000장, batch_size = 128, `TwoLayerNet(hidden_size=128)`
  
 ---
  
