@@ -99,14 +99,14 @@ loss
 
 | 증상 | 처음 세운 가설 | 확인한 최소 입력 | 실제 원인 | 수정 후 검증 |
 | --- | --- | --- | --- | --- |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| `params[key] - self.lr * grads[key]`로 계산했지만 매개변수가 그대로임 | 계산식만 쓰면 배열이 갱신된다고 생각함 | 갱신 전 W1을 `.copy()`해 두고 update 후 `np.allclose(before, params["W1"])` → `True` (변화 없음) | 계산 결과를 어디에도 저장하지 않음. 그렇다고 `params[key] = …`로 대입하면 **새 배열**이 만들어져, 레이어가 들고 있는 W와 연결이 끊김 | `params[key] -= self.lr * grads[key]`로 원래 배열을 제자리 갱신. `model.params["W1"] is model.layers[0].W` → `True` 확인. SGD(lr=0.1) 학습에서 loss 0.4561 → 0.0903 감소 |
 
 ## 6. 참고와 AI 사용 기록
 
 | 출처 | 질문·참고 내용 | 내가 먼저 시도한 것 | 직접 검증한 방법 |
 | --- | --- | --- | --- |
-| 교재 / 동료 / AI |  |  |  |
+| AI | `SGD.update` 구현 방향. 답은 받지 않고 방향만 요청함 ("params의 key는 무엇인가", "배열을 어떻게 꺼내는가") | `key - self.lr * grads[key]` → `params[key] - self.lr * grads[key]` 순서로 직접 고쳐 가며 `params[key] -= self.lr * grads[key]`에 도달 | SGD(lr=0.1)로 전체 학습해 loss가 0.4561 → 0.0903으로 줄어드는 것을 확인 |
+| 교재 + AI | SoftmaxWithLoss backward에서 `(y − t)`를 배치 크기 N으로 나누는 이유 (교재 그림 5-30) | "화살표 하나가 L에 주는 영향이 1/N"이라고 이해함 → 그림은 샘플 1개 기준이고, loss가 N개 샘플의 평균이라 **샘플 하나**의 영향이 1/N이라는 것으로 정정 | gradient check에서 수치 미분과 backward 결과 비교 → 최대 상대 오차 0.00e+00 (허용 1e-06) 통과 |
 
 ## 7. 회고
 
