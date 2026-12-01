@@ -77,8 +77,6 @@ forward의 계산 그래프에서 손실 L부터 시작하여 거꾸로 국소�
 
 <img width="480" alt="image" src="https://github.com/user-attachments/assets/8edd2dc4-3ee5-4282-b8b0-f19b1ba30bf5" />
 
-- 예: 곱셈 노드에서 뒤에서 받은 1.5에 국소적 미분 2(= w)를 곱해 ∂L/∂x = 3을 앞으로 넘깁니다.
-
 - 신경망의 각 계층은 forward 때 저장한 값을 사용하여 국소적 미분을 구한 뒤, `dout`을 곱해 각 계층의 입력에 대한 손실의 기울기(dx)를 계산합니다.
   - Affine: `self.x`
   - ReLU: `self.mask`
