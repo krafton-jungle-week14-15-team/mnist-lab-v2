@@ -42,7 +42,7 @@
 ![alt text](image-2.png)
 
 - 중앙 차분 방식, 매개변수 하나당 forward 실행이 **2번** 필요합니다.
-- 매개변수마다 손실의 변화율이 다르므로 하나씩 따로 h를 더하고 빼서 손실을 구해야 하므로 forward를 총 매개변수 개수 × 2회 반복합니다.
+- 매개변수마다 손실에 주는 영향이 달라 매개변수 하나씩 따로 h를 더하고 빼야하기 때문에 forward를 총 매개변수 개수 × 2회 반복합니다.
 
 ```python3
 def numerical_gradient(model, criterion, x, t, h=1e-4):
