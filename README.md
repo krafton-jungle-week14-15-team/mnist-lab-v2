@@ -20,13 +20,16 @@
 
 ## 2. 신경망 학습 결과 (SGD, lr=0.1)
 
-<img width="480" alt="image" src="https://github.com/user-attachments/assets/b14d5a2f-9245-436a-afad-9f89750e3684" />
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/457d18b4-f3b2-4355-b90f-1aa7f860f0dd" />
 
-| 항목 | 값 |
-|---|---|
-| 매개변수 수 | 101,770 |
-| Loss 변화 | 0.4561 → 0.0903 |
-| Test 정확도 | 97.05% |
+
+| 항목 | Train | Test |
+|---|---|---|
+| Loss 변화 (1 → 10에폭) | 0.4561 → 0.0902 | 0.2664 → 0.0984 |
+| 최종 정확도 | 97.71% | 97.07% |
+| 매개변수 수 | 101,770 | |
+
+- train과 test의 loss가 함께 꾸준히 감소하고, 최종 정확도 차이도 0.64%p로 작아 과적합 없이 일반화가 잘 되었습니다.
 
 ---
  
