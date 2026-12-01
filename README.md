@@ -41,8 +41,8 @@
 
 ![alt text](image-2.png)
 
-- 매개변수 하나당 forward 실행이 **2번** 필요합니다.
-- 매개변수마다 손실에 주는 영향이 달라 매개변수 하나씩 따로 h를 더하고 빼야하기 때문에 forward를 총 매개변수 개수 × 2회 반복합니다.
+- h를 더하고 빼는 과정에서 매개변수 하나당 forward 실행이 **2번** 필요합니다.
+- 매개변수마다 손실에 주는 영향이 달라 forward를 매개변수 개수 × 2회 반복해야합니다.
 
 ```python3
 def numerical_gradient(model, criterion, x, t, h=1e-4):
